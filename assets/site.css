@@ -30,10 +30,25 @@ section+section { margin-top:clamp(4rem,8vw,7rem) }
 .art { position:relative; isolation:isolate; margin-top:3rem }
 .art:before,.art:after { content:""; position:absolute; inset:12% 0; border:1px solid #ffffffcf; border-radius:50%; transform:rotate(-30deg); z-index:-1 }
 .art:after { inset:16% -12%; transform:rotate(32deg) }
-.phone { width:min(78%,257px); aspect-ratio:791/1671; position:relative; margin:auto; border-radius:22% / 10.4%; overflow:hidden; box-shadow:0 24px 40px -13px #512e4455 }
-/* Show the device within each 1179 × 2556 App Store poster. */
-.phone img { position:absolute; width:149.05%; height:auto; left:-24.4%; top:-52.84% }
-.art .phone { transform:rotate(5deg) }
+/* The posters already contain the hardware. Match the outer rim at (190, 874). */
+.phone {
+  position:relative;
+  width:min(78%,257px);
+  aspect-ratio:802 / 1680;
+  margin:auto;
+  overflow:hidden;
+  /* A 138px corner in the source artwork, scaled equally on both axes. */
+  border-radius:17.21% / 8.21%;
+  box-shadow:0 2px 4px #382a341c, 0 12px 24px -8px #382a3426, 0 28px 44px -20px #512e4433;
+}
+.phone img {
+  position:absolute;
+  width:calc(100% * 1179 / 802);
+  height:auto;
+  left:calc(-100% * 190 / 802);
+  top:calc(-100% * 874 / 1680);
+}
+.art .phone { transform:rotate(3deg) }
 .grid { display:grid; gap:1.25rem; margin-top:2.5rem }
 .card { text-align:left; background:#f9eee6; padding:2rem; border-radius:1.6rem }
 .card:nth-child(3n+2) { background:#fbe9ed }
